@@ -12,7 +12,7 @@ export default function Hero() {
         <div className="label mb-auto text-mute">Alex Gordeeff</div>
         <h1 className="h-xl">Wear<br />the story.</h1>
         <p className="my-6 text-mute">Clothing with a thought behind it.</p>
-        <div><Link href="/shop" className="btn btn-solid">Shop Collection</Link></div>
+        <div><Link href="/shop" className="btn btn-solid">Смотреть коллекцию</Link></div>
       </div>
       <div className="relative order-first min-h-[60vh] overflow-hidden bg-card md:order-none"><div ref={r} className="absolute inset-0"><ProductImage p={products.find((p) => p.slug === "michael-faraday") ?? products[0]} view={0} /></div></div>
     </section>

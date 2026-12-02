@@ -16,7 +16,7 @@ export default function Page({ params }: { params: { slug: string } }) {
     material: p.material, offers: { "@type": "Offer", priceCurrency: "RUB", price: p.price, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" } };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     <ProductPage p={p} />
-    <StoryBlock label="The story behind the print" quote={`“${p.story}”`} note={p.phrase} />
-    <section className="sec border-t border-line"><div className="label">More from this collection</div>
+    <StoryBlock label="История принта" quote={`“${p.story}”`} note={p.phrase} />
+    <section className="sec border-t border-line"><div className="label">Ещё из коллекции</div>
       <ProductGrid items={products.filter((x) => x.collection === p.collection && x.id !== p.id).slice(0, 3)} /></section></>;
 }

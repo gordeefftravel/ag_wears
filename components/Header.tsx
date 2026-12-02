@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import Search from "./Search";
-const nav = [["SHOP", "/shop"], ["COLLECTIONS", "/collections"], ["ABOUT", "/about"], ["CONTACT", "/about#contact"]];
+const nav = [["МАГАЗИН", "/shop"], ["КОЛЛЕКЦИИ", "/collections"], ["О БРЕНДЕ", "/about"], ["КОНТАКТЫ", "/about#contact"]];
 export default function Header() {
   const [menu, setMenu] = useState(false), [search, setSearch] = useState(false); const { count } = useCart();
   return <>
@@ -12,9 +12,9 @@ export default function Header() {
       <nav className={`${menu ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col border-b border-line bg-bg md:static md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent`}>
         {nav.map(([n, h]) => <Link key={n} href={h} onClick={() => setMenu(false)} className="label border-t border-line p-[18px] md:border-0 md:p-0">{n}</Link>)}</nav>
       <div className="label flex gap-5">
-        <button className="hidden sm:block" onClick={() => setSearch(true)}>Search</button>
-        <button className="hidden sm:block" onClick={() => alert("Account — coming soon")}>Account</button>
-        <Link href="/cart">Cart ({count})</Link>
-        <button className="md:hidden" onClick={() => setMenu(!menu)}>Menu</button></div>
+        <button className="hidden sm:block" onClick={() => setSearch(true)}>Поиск</button>
+        <button className="hidden sm:block" onClick={() => alert("Аккаунт — скоро")}>Аккаунт</button>
+        <Link href="/cart">Корзина ({count})</Link>
+        <button className="md:hidden" onClick={() => setMenu(!menu)}>Меню</button></div>
     </header><Search open={search} onClose={() => setSearch(false)} /></>;
 }

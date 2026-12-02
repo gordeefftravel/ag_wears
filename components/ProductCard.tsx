@@ -25,7 +25,7 @@ export default function ProductCard({ p }: { p: Product }) {
             <div>{rub(p.price)}</div>
           </div>
         </Link>
-        <div className="px-1 pb-7 pt-3"><button onClick={quick} className="label border-b border-ink">Add to Cart</button></div>
+        <div className="px-1 pb-7 pt-3"><button onClick={quick} className="label border-b border-ink">В корзину</button></div>
       </div>
     </Reveal>
   );
