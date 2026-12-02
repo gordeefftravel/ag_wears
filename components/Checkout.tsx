@@ -1,0 +1,32 @@
+"use client";
+import Link from "next/link";
+import { useState, FormEvent } from "react";
+import { useCart } from "@/lib/cart";
+import { getProduct } from "@/data/products";
+import { deliveryProviders, paymentProviders } from "@/lib/providers";
+import { rub } from "@/lib/format";
+export default function Checkout() {
+  const { items, total, clear } = useCart();
+  const [delivery, setDelivery] = useState(deliveryProviders[0].id), [done, setDone] = useState(false), [busy, setBusy] = useState(false);
+  const ship = deliveryProviders.find((d) => d.id === delivery)!.price;
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setBusy(true);
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    try { await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, items, total: total + ship }) }); } catch {}
+    clear(); setDone(true);
+  }
+  if (done) return <div className="mx-auto max-w-4xl px-4 py-14 sm:px-7"><h1 className="h-lg">Thank you.</h1><p className="my-6">Order received. We will contact you shortly.</p><Link href="/" className="btn">Back to home</Link></div>;
+  if (!items.length) return <div className="mx-auto max-w-4xl px-4 py-14 sm:px-7"><h1 className="h-lg mb-6">Checkout</h1><Link href="/shop" className="btn">Shop</Link></div>;
+  return <form onSubmit={submit} className="mx-auto max-w-5xl px-4 py-14 sm:px-7"><h1 className="h-lg mb-8">Checkout</h1>
+    <div className="grid gap-8 md:grid-cols-2"><div>
+      <div className="grid gap-5 sm:grid-cols-2"><input required name="name" placeholder="Name" className="field" /><input required name="phone" type="tel" placeholder="Phone" className="field" /></div>
+      <input required name="email" type="email" placeholder="Email" className="field" />
+      <div className="grid gap-5 sm:grid-cols-2"><input required name="city" placeholder="City" className="field" /><input required name="address" placeholder="Delivery address" className="field" /></div>
+      <select name="delivery" value={delivery} onChange={(e) => setDelivery(e.target.value)} className="field">{deliveryProviders.map((d) => <option key={d.id} value={d.id}>{d.label} — {rub(d.price)}</option>)}</select>
+      <select name="payment" className="field">{paymentProviders.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select>
+      <textarea name="comment" rows={3} placeholder="Order comment" className="field" /></div>
+    <div>{items.map((i) => <div key={i.slug + i.size} className="flex justify-between border-t border-line py-4"><span className="label">{getProduct(i.slug)!.name} · {i.size} × {i.qty}</span><span>{rub(getProduct(i.slug)!.price * i.qty)}</span></div>)}
+      <div className="flex justify-between border-t border-line py-4"><span className="label">Delivery</span><span>{rub(ship)}</span></div>
+      <div className="flex justify-between border-t border-line py-4"><span className="label">Total</span><b>{rub(total + ship)}</b></div>
+      <button disabled={busy} className="btn btn-solid mt-4 w-full">Place order</button></div></div></form>;
+}
