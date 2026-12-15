@@ -10,7 +10,7 @@ body{@apply bg-bg text-ink font-sans tracking-wide antialiased}
  .field{@apply w-full bg-transparent border-0 border-b border-line py-3.5 mb-2.5 outline-none focus:border-ink}
  .sec{@apply px-4 py-14 sm:px-7 sm:py-20}
 }
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
 .reveal.on{opacity:1;transform:none}
 @keyframes pg{from{opacity:0;transform:translateY(8px)}}
 .page{animation:pg .6s ease}

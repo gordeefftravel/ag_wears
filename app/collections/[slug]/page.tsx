@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import ProductGrid from "@/components/ProductGrid";
 import { collections } from "@/data/collections";
 import { products } from "@/data/products";
-export const dynamicParams = false;
 export const generateStaticParams = () => collections.map((c) => ({ slug: c.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const c = collections.find((x) => x.slug === params.slug); return c ? { title: c.name, description: c.tagline } : {};

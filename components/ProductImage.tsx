@@ -1,9 +1,8 @@
 import { Product } from "@/lib/types";
-import { asset } from "@/lib/asset";
 // Shows a real photo if product.images[view] exists, otherwise engraved-style placeholder art.
-export default function ProductImage({ p, view }: { p: Product; view: number }) {
+export default function ProductImage({ p, view, eager = false }: { p: Product; view: number; eager?: boolean }) {
   const src = p.images[view];
-  if (src) return <img src={asset(src)} alt={`${p.name} — ${view + 1}`} className="absolute inset-0 h-full w-full object-cover" />;
+  if (src) return <img src={src} loading={eager ? "eager" : "lazy"} decoding="async" alt={`${p.name} — ${view + 1}`} className="absolute inset-0 h-full w-full object-cover" />;
   const bag = p.category === "shoppers", dark = p.tone === "#2a2a29", c = dark ? "#f1f0ec" : "#0c0c0c", cy = bag ? 290 : 230;
   const words = p.phrase.split(" "); const mid = Math.ceil(words.length / 2);
   return (

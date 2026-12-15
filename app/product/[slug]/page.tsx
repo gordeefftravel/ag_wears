@@ -4,7 +4,6 @@ import ProductPage from "@/components/ProductPage";
 import StoryBlock from "@/components/StoryBlock";
 import ProductGrid from "@/components/ProductGrid";
 import { getProduct, products } from "@/data/products";
-export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getProduct(params.slug); if (!p) return {};

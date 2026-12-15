@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource/tektur/latin-500.css";
-import "@fontsource/tektur/cyrillic-500.css";
-import "@fontsource/tektur/latin-700.css";
-import "@fontsource/tektur/cyrillic-700.css";
 import "./globals.css";
+import { Tektur, Inter } from "next/font/google";
+const display = Tektur({ subsets: ["latin", "cyrillic"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-body", display: "swap" });
 import { CartProvider } from "@/lib/cart";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -17,6 +15,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="ru"><head><noscript><style>{".reveal{opacity:1!important;transform:none!important}"}</style></noscript></head>
-    <body><CartProvider><Header /><main className="min-h-[80vh]">{children}</main><Footer /></CartProvider></body></html>;
+  return <html lang="ru" className={`${display.variable} ${body.variable}`}><body><CartProvider><Header /><main className="min-h-[80vh]">{children}</main><Footer /></CartProvider></body></html>;
 }

@@ -1,28 +1,14 @@
 # AG / WEARS
-
 ```
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # статический сайт в папке out/
+npm run build
 ```
-
-- Товары: `data/products.ts` (фото кладите в `public/products/`). Коллекции: `data/collections.ts`.
-- Доставка/оплата: `lib/providers.ts`. Приём заказов: `functions/api/order.js` (Cloudflare → Telegram).
-
-## Cloudflare Pages
-Workers & Pages → Create → **Pages** → Connect to Git → выберите репозиторий.
-- Framework preset: None (или Next.js static export)
-- Build command: `npm run build`
-- Build output directory: `out`
-- Variable: `NODE_VERSION=20`
-- Secrets: `BOT_TOKEN`, `CHAT_ID` (для заказов в Telegram), `NEXT_PUBLIC_SITE_URL` (адрес сайта, для sitemap/SEO)
-
-Важно: создавать именно **Pages**, а не Worker — иначе нужен `wrangler deploy` и папка `out` не подхватится.
+- Add products: `data/products.ts` (fill `images` with `/products/xxx.jpg` from `public/products/`).
+- Add collections: `data/collections.ts`.
+- Delivery/payment providers: `lib/providers.ts`; order handling: `app/api/order/route.ts`.
+- Set `NEXT_PUBLIC_SITE_URL` for SEO/sitemap.
 
 ## GitHub Pages
-1. Settings → Pages → Source: **GitHub Actions**.
-2. Пуш в `main` запускает `.github/workflows/deploy.yml` — сайт будет на `https://<user>.github.io/<repo>/`.
-3. Заказы: на GitHub Pages нет серверной части. Задайте переменную репозитория
-   Settings → Secrets and variables → Actions → **Variables** → `ORDER_URL` = `https://<ваш-сайт>.pages.dev/api/order`
-   (функция из `functions/api/order.js` на Cloudflare принимает запросы с других доменов).
-   Без этого форма заказа покажет ошибку, а не «Спасибо».
+Сайт собирается автоматически (`.github/workflows/pages.yml`). В репозитории: Settings → Pages → Source: GitHub Actions. Домен в `public/CNAME`.
+Заказы отправляет форма в функцию Yandex Cloud (адрес в `lib/config.ts`, код в архиве `ag-wears-function`); запасной вариант — Telegram-бот (`ag-wears-bot`).
